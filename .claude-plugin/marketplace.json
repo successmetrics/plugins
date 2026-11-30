@@ -13,7 +13,7 @@
       "name": "sm-delivery",
       "source": "./plugins/sm-delivery",
       "description": "SuccessMetrics delivery tooling. Org assessment, scoping, design review, spreadsheet-to-platform migration, quality gates, finding triage, reported-issues triage and the project start method for Salesforce engagements. The judgment runs on sm-agent-core; these skills gather input, call it, and render the result.",
-      "version": "0.18.4",
+      "version": "0.21.1",
       "author": {
         "name": "SuccessMetrics"
       }
@@ -161,7 +161,7 @@
       "name": "agentforce-accelerator-factory",
       "source": "./plugins/agentforce-accelerator-factory",
       "description": "Factory skills for Agentforce agents: draft a knowledge profile from a domain pack (what answers depend on, which source wins, what must be refused) and check source files before upload, choose the building block (no agent, a standard FAQ agent, a prompt template or a custom agent), check an org and its Knowledge, scope and license an agent engagement, design and ground an agent with a bake-off of Salesforce's documented method against alternatives on one test library, author it in Agent Script, publish and test it in Testing Center, keep an accuracy scorecard by layer with a release threshold, and run Agent Ops after every Salesforce release. Also: contact center call intelligence on Salesforce Voice (calls that log themselves with a wrap-up, sentiment and QA) case documentation and routing on Service Cloud; an after-hours and level-1 voice line for calls a NICE CXone or Webex contact center hands over; and member status from several systems through Data 360, with a fit check first. Builds on Salesforce's own agentforce-generate and agentforce-test skills.",
-      "version": "0.4.1",
+      "version": "0.5.0",
       "author": {
         "name": "SuccessMetrics"
       },
@@ -181,6 +181,25 @@
         "voice-agent",
         "data-360",
         "identity-resolution"
+      ]
+    },
+    {
+      "name": "itsm-accelerator-factory",
+      "source": "./plugins/itsm-accelerator-factory",
+      "description": "Factory skills for the IT service line: stand up an IT service desk on Salesforce's Agentforce IT Service for an IT department \u2014 a desk foundation that routes, closes and shows the employee's answers, incidents and service requests, a service catalog on an employee portal, and service targets \u2014 proven as the employee and the desk agent. Checks an org's readiness, scopes the footprint in two tiers, detects the licences a scope triggers, gates the build with the persona access check first, and adds changes incrementally. Not a customer contact centre and not 311.",
+      "version": "0.1.0",
+      "author": {
+        "name": "SuccessMetrics"
+      },
+      "keywords": [
+        "salesforce",
+        "itsm",
+        "it-service",
+        "service-desk",
+        "service-catalog",
+        "employee-portal",
+        "agentforce",
+        "accelerator"
       ]
     }
   ]

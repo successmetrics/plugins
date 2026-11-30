@@ -1,0 +1,25 @@
+{
+  "name": "itsm-accelerator-factory",
+  "version": "0.1.0",
+  "description": "Factory skills for the IT service line: stand up an IT service desk on Salesforce's Agentforce IT Service for an IT department — a desk foundation that routes, closes and shows the employee's answers, incidents and service requests, a service catalog on an employee portal, and service targets — proven as the employee and the desk agent. Checks an org's readiness, scopes the footprint in two tiers, detects the licences a scope triggers, gates the build with the persona access check first, and adds changes incrementally. Not a customer contact centre and not 311.",
+  "author": {
+    "name": "SuccessMetrics"
+  },
+  "mcpServers": {
+    "sm-agent-core": {
+      "type": "http",
+      "url": "https://agents.successmetrics.io/mcp"
+    }
+  },
+  "keywords": [
+    "salesforce",
+    "itsm",
+    "it-service",
+    "service-desk",
+    "service-catalog",
+    "employee-portal",
+    "agentforce",
+    "accelerator"
+  ],
+  "license": "Proprietary"
+}

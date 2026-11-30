@@ -1,8 +1,8 @@
 ---
 name: af-readiness
 description: "Run the Knowledge Readiness Assessment — a scored audit of the org's published Knowledge articles (published count, language, summaries, length, structure, duplicates, staleness, drafts, image-only answers, internal content marked public, exact identifiers) with a band, a search-mode recommendation and the customer's fix list. Use when the user says 'knowledge readiness', 'assess the articles', 'are the articles good enough for an agent', 'content audit', 'readiness assessment', or before designing an agent's grounding."
-playbook_version: "1.0.0"
-playbook_digest: "fd8dc0e0e9c903e0"
+playbook_version: "1.1.0"
+playbook_digest: "69653955101ffbb1"
 ---
 <!-- served-playbook -->
 # af-readiness

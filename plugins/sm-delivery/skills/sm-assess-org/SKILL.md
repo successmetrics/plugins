@@ -1,8 +1,6 @@
 ---
 name: sm-assess-org
 description: "Assess an existing Salesforce org BEFORE designing against it: collect an inventory with the sf CLI, get conflicts and decisions from sm_assess_fit, and gate the pipeline on the verdict. Use when the user says 'assess the org', 'is this org greenfield', 'what will collide', 'run the assessment', 'can we build this here', 'brownfield check', when an engagement targets any org that already has users or data, or BEFORE sm-scope-engagement's design work and any estimate for an existing org."
-playbook_version: "1.0.0"
-playbook_digest: "0152432d23093033"
 trigger_precedence:
   # sm-agent-core decision 27: a phrase naming a PHASE that happens
   # before a product line is chosen goes to sm-delivery, because at
@@ -10,6 +8,8 @@ trigger_precedence:
   - brownfield check
   - assess the org
   - what will collide
+playbook_version: "1.1.0"
+playbook_digest: "b6661cec87ffa19d"
 ---
 <!-- served-playbook -->
 # sm-assess-org

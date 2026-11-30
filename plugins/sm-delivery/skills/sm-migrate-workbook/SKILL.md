@@ -1,14 +1,14 @@
 ---
 name: sm-migrate-workbook
 description: "Turn a spreadsheet application into a Salesforce design: read the workbook to shape, classify what each tab actually is, map columns to fields, decide where every calculation lands (formula field, roll-up, Business Rules Engine, flow, Apex or a report), and name what should stay outside the platform. Use when the user has an Excel or Google Sheets application to migrate and says 'migrate this spreadsheet', 'move this workbook to Salesforce', 'what would this look like as an app', 'design objects from this workbook', 'replace this spreadsheet', or drops an .xlsx into an engagement. Covers both platform apps and workbooks that turn out to have a CRM inside them."
-playbook_version: "1.0.0"
-playbook_digest: "934d6ce2641bbff7"
 trigger_precedence:
   # sm-agent-core decision 27: a phrase naming a PHASE that happens
   # before a product line is chosen goes to sm-delivery, because at
   # that moment nobody yet knows which accelerator applies.
   - migrate this spreadsheet
   - what would this look like as an app
+playbook_version: "1.0.0"
+playbook_digest: "934d6ce2641bbff7"
 ---
 <!-- served-playbook -->
 # sm-migrate-workbook

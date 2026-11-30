@@ -4,13 +4,13 @@
   "plugins": [
     {
       "name": "sm-delivery",
-      "digest": "98631c44773ade6e",
-      "source_commit": "cea525d"
+      "digest": "620accc09d7d4d01",
+      "source_commit": "3185873"
     },
     {
       "name": "lpi-accelerator-factory",
       "digest": "7975b458873fec2d",
-      "source_commit": "9585fa1"
+      "source_commit": "2fc78d4"
     },
     {
       "name": "grant-accelerator-factory",
@@ -40,17 +40,22 @@
     {
       "name": "sc-accelerator-factory",
       "digest": "b87fd5a5e4d43b9a",
-      "source_commit": "bb42a9a"
+      "source_commit": "8344004"
     },
     {
       "name": "311-accelerator-factory",
-      "digest": "128c29cf5a182731",
-      "source_commit": "b11f4d0"
+      "digest": "dfa41cfb8ba12959",
+      "source_commit": "fe29d03"
     },
     {
       "name": "agentforce-accelerator-factory",
-      "digest": "65b18a2ebd6161b7",
-      "source_commit": "56e61bc"
+      "digest": "50e3bb22e3b123d6",
+      "source_commit": "dcd27a1"
+    },
+    {
+      "name": "itsm-accelerator-factory",
+      "digest": "448405e40a48a00a",
+      "source_commit": "d42fb42"
     }
   ]
 }
