@@ -1,6 +1,6 @@
 ---
 name: af-voice-calls
-description: "Contact center call intelligence on Salesforce Voice: every call logs itself after it ends — transcript, a wrap-up the rep approves, caller sentiment with the quoted line, a QA score with quoted evidence, a case when there is none — from NICE CXone, Webex Contact Center, Amazon Connect or an Agentforce Voice call, or from a simulated transcript for a demo. Use when the user says 'call wrap-up', 'call summary', 'QA scoring', 'score the calls', 'call sentiment', 'log the calls', 'VoiceCall', 'call transcript', 'NICE' or 'Webex' with Salesforce."
+description: "Contact center call intelligence on Salesforce Voice: every call logs itself after it ends — transcript, a wrap-up the rep approves, caller sentiment with the quoted line, a QA score with quoted evidence, a case when there is none — from NICE CXone, Webex Contact Center, Amazon Connect or an Agentforce Voice call, or from a simulated transcript for a demo. Use when the user says 'call wrap-up', 'call summary', 'QA scoring', 'score the calls', 'call sentiment', 'log the calls', 'VoiceCall', 'call transcript', 'NICE' or 'Webex' with Salesforce, 'voice demo', 'Webex sandbox', 'NICE sandbox'."
 playbook_version: "1.0.0"
 playbook_digest: "cac9370b4d5a24f6"
 ---

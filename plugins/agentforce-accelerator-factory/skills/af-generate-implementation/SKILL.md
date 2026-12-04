@@ -1,8 +1,8 @@
 ---
 name: af-generate-implementation
 description: "Design, ground, build and publish an Agentforce agent end to end from a customer's use case — design document, grounding bake-off (Salesforce's documented method against alternatives on one test library), Data Library, Agent Script authoring from the base template, validate, publish, activate — without hand edits between build and green. Use when the user says 'build the agent', 'new Agentforce agent', 'generate the agent', 'agent from this use case', 'set up the grounding', 'create the data library', or starts an Agentforce engagement."
-playbook_version: "1.4.0"
-playbook_digest: "7bf775ea767d3890"
+playbook_version: "1.5.0"
+playbook_digest: "422cf4f22a9586fc"
 ---
 <!-- served-playbook -->
 # af-generate-implementation

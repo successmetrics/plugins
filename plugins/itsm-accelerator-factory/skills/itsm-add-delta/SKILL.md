@@ -1,8 +1,8 @@
 ---
 name: itsm-add-delta
 description: "Add one change to a live IT service desk on Agentforce IT Service without rebuilding it — a catalog item or a question on its form, a status, a target, routing, a permission, who is in the queue — with its check written first and the behaviour contract signed again when agreed behaviour changes. Use when the user says 'add a catalog item to the desk', 'change the SLA target', 'add a question to the laptop form', 'new status on service requests', 'add an agent to the desk', or 'incremental change to the IT desk'."
-playbook_version: "1.0.0"
-playbook_digest: "d6b2cb2d04738342"
+playbook_version: "1.1.0"
+playbook_digest: "dd1b8200ea5e5fc0"
 ---
 <!-- served-playbook -->
 # itsm-add-delta

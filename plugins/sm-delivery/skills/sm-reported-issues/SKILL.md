@@ -1,8 +1,8 @@
 ---
 name: sm-reported-issues
 description: "Turn a tester's or customer's list of reported issues into a verdict table: for each item, bug, regression, gap, by design or needs info, judged against the engagement's behaviour contract, with the rule, the evidence, the root cause, the bug class and the regression test to add. Use when the user says 'the testers reported these', 'go through the UAT feedback', 'is this a bug or by design', 'the customer sent a list of problems', 'triage the tester's list', 'which of these UAT issues are real', 'write up the round', or pastes a list of UAT or customer issues."
-playbook_version: "1.0.0"
-playbook_digest: "8a299b0ea40cd26b"
+playbook_version: "1.1.0"
+playbook_digest: "e30438002ffc8718"
 ---
 <!-- served-playbook -->
 # sm-reported-issues

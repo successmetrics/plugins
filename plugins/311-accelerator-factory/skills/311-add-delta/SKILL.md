@@ -1,8 +1,8 @@
 ---
 name: 311-add-delta
 description: "Add a single change to a LIVE 311 city without regenerating it — a new request type, a changed target or photo rule, a new department or queue, a status, new notice wording, a brand or footer change, switching guest reporting off — through the city config and setup, recorded in the delta log of the city. Use when the user says 'add a request type to <city>', 'change the target days', 'new department', 'rebrand the portal', 'add a report to a client', 'ship this change without regenerating', or 'incremental deploy'."
-playbook_version: "1.0.0"
-playbook_digest: "a021cff5bacf69d9"
+playbook_version: "1.1.0"
+playbook_digest: "e07db1fa21ba5a16"
 ---
 <!-- served-playbook -->
 # 311-add-delta

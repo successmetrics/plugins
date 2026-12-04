@@ -1,8 +1,8 @@
 ---
 name: itsm-test
 description: "Gate an IT service desk build on Agentforce IT Service before anyone tests by hand — who can reach what as the employee and the desk agent, routing and defaults, statuses that close, form answers saved from a real portal submission, service targets, the signed behaviour contract and the persona tests — one gate that blocks on failure and names what it did not check. Use when the user says 'run the ITSM tests', 'test the IT desk', 'gate the desk', 'is the desk green', 'check the basics on the service desk', or after any change to a desk and before UAT."
-playbook_version: "1.0.0"
-playbook_digest: "68c6d5c45b2a764a"
+playbook_version: "1.1.0"
+playbook_digest: "0312a3ec2e2ad2ec"
 ---
 <!-- served-playbook -->
 # itsm-test

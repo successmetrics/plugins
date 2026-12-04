@@ -1,8 +1,6 @@
 ---
 name: lpi-module-scope
 description: "Select only the LPI modules a customer needs and emit a tailored package.xml, resolving module dependencies. Use when scoping an engagement, 'which modules', 'pick modules', 'tailor the footprint', 'generate a subset package', or deciding what to deploy for a client."
-playbook_version: "1.0.0"
-playbook_digest: "ff3fc3784822f265"
 trigger_precedence:
   # sm-agent-core decision 27. A phrase may be declared by exactly one
   # claimant; two produce CONTESTED. This does not change what the model
@@ -11,6 +9,8 @@ trigger_precedence:
   - pick modules
   - tailor the footprint
   - generate a subset package
+playbook_version: "1.0.0"
+playbook_digest: "ff3fc3784822f265"
 ---
 <!-- served-playbook -->
 # lpi-module-scope
