@@ -1,8 +1,8 @@
 ---
 name: itsm-module-scope
 description: "Select the IT service desk footprint a customer needs on Agentforce IT Service — desk foundation, incidents, service catalog, employee portal, knowledge and an employee agent, service targets, change management, problem management, device inventory, identity integration, another channel, open-ticket migration, reporting — and name what they are not getting. Use when scoping an IT service desk engagement, 'which ITSM modules', 'what does this IT desk build involve', 'tier A or tier B', 'do they need change management', or before estimating a desk."
-playbook_version: "1.0.0"
-playbook_digest: "6fa66bddd6479aea"
+playbook_version: "1.1.0"
+playbook_digest: "693d6372f0a99c61"
 ---
 <!-- served-playbook -->
 # itsm-module-scope

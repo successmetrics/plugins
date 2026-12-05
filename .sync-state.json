@@ -5,12 +5,12 @@
     {
       "name": "sm-delivery",
       "digest": "53169884c86285f2",
-      "source_commit": "3651ada"
+      "source_commit": "43e6749"
     },
     {
       "name": "lpi-accelerator-factory",
       "digest": "8e011432de183cee",
-      "source_commit": "b580773"
+      "source_commit": "bc3ea97"
     },
     {
       "name": "grant-accelerator-factory",
@@ -35,7 +35,7 @@
     {
       "name": "xls-accelerator-factory",
       "digest": "a1af4b6abf4a499f",
-      "source_commit": "4de33d4"
+      "source_commit": "4dbf191"
     },
     {
       "name": "sc-accelerator-factory",
@@ -50,12 +50,12 @@
     {
       "name": "agentforce-accelerator-factory",
       "digest": "7f1863187e912e1a",
-      "source_commit": "02f72f0"
+      "source_commit": "aab7a98"
     },
     {
       "name": "itsm-accelerator-factory",
-      "digest": "1c83c62ed62ee375",
-      "source_commit": "856ed49"
+      "digest": "d7105a5bc2e07450",
+      "source_commit": "dcf87cc"
     }
   ]
 }

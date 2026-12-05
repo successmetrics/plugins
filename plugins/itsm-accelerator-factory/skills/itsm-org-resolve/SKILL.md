@@ -1,8 +1,8 @@
 ---
 name: itsm-org-resolve
 description: "Check whether a Salesforce org is ready for an IT service desk on Agentforce IT Service, and list what is missing — features switched on, status codes linked so Closed closes, sharing so employees can read the catalog and their form answers are saved, employee and desk agent permission sets, portal login, queue members, service targets — and whether an org that already runs something needs the existing-org assessment first. Use when the user says 'check the org for ITSM', 'is this org ready for an IT service desk', 'IT desk readiness', 'why can't the employee see the catalog', 'why are form answers not saved', or before the first desk build in an org."
-playbook_version: "1.0.0"
-playbook_digest: "6749601a074e4e51"
+playbook_version: "1.1.0"
+playbook_digest: "74f65ace65fe1f1e"
 ---
 <!-- served-playbook -->
 # itsm-org-resolve

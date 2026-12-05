@@ -187,7 +187,7 @@
       "name": "itsm-accelerator-factory",
       "source": "./plugins/itsm-accelerator-factory",
       "description": "Factory skills for the IT service line: stand up an IT service desk on Salesforce's Agentforce IT Service for an IT department \u2014 a desk foundation that routes, closes and shows the employee's answers, incidents and service requests, a service catalog on an employee portal, and service targets \u2014 proven as the employee and the desk agent. Checks an org's readiness, scopes the footprint in two tiers, detects the licences a scope triggers, gates the build with the persona access check first, and adds changes incrementally. Not a customer contact centre and not 311.",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "author": {
         "name": "SuccessMetrics"
       },

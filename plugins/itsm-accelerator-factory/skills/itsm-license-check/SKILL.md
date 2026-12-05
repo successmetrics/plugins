@@ -1,8 +1,8 @@
 ---
 name: itsm-license-check
 description: "Detect the licences an IT service desk scope triggers on Salesforce — the desk agent seat and the employee requester seat, the employee agent, knowledge authors, Slack or Microsoft Teams, an identity-system integration (effort, not a licence) — and what the scope does not need. Use when the user says 'what licences does the IT desk need', 'ITSM licensing', 'how many employee seats', 'is password reset a licence', 'IT Service pricing', or before pricing an IT service desk."
-playbook_version: "1.0.0"
-playbook_digest: "8393a8b50b63ccc6"
+playbook_version: "1.1.0"
+playbook_digest: "05be7148c32b59a0"
 ---
 <!-- served-playbook -->
 # itsm-license-check
