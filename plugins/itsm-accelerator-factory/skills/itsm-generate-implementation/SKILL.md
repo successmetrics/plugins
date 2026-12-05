@@ -1,8 +1,8 @@
 ---
 name: itsm-generate-implementation
 description: "Stand up an IT service desk on Salesforce's Agentforce IT Service for one customer — desk foundation (queue, routing, statuses that close, sharing so employee answers are saved), incidents and service requests, a service catalog on an employee portal, service targets — proven as the employee and the desk agent. Use when the user shares an IT department's requirements (RFP, account-executive notes, discovery notes, a list of what employees ask IT for, an existing org) and says 'build an IT service desk', 'stand up ITSM', 'new IT help desk', 'ITSM starter pack for a customer', 'replace ServiceNow with Salesforce', or 'onboard a client' for an IT desk. Orchestrates the org check, module scope, licences, the foundation, the contract, catalog items, the portal and the gate."
-playbook_version: "1.2.0"
-playbook_digest: "aa5963866d065e49"
+playbook_version: "1.3.0"
+playbook_digest: "9ea818b782a02477"
 ---
 <!-- served-playbook -->
 # itsm-generate-implementation

@@ -7,8 +7,8 @@ trigger_precedence:
   # generate-implementation skills do. A declaration there would be stale,
   # so a claimant takes it.
   - generate an implementation
-playbook_version: "1.1.0"
-playbook_digest: "378d3e6d1ab270bf"
+playbook_version: "1.2.0"
+playbook_digest: "4538ac41a4b6d76f"
 ---
 <!-- served-playbook -->
 # lpi-generate-implementation

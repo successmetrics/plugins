@@ -15,8 +15,8 @@ trigger_precedence:
   # every phrase they offered before; only the declaration moved.
   - add a test for this customer
   - verify list views / related lists / quick actions / persona access
-playbook_version: "1.2.0"
-playbook_digest: "386a7d9096fefab0"
+playbook_version: "1.3.0"
+playbook_digest: "b91ca52d5cf78b06"
 ---
 <!-- served-playbook -->
 # lpi-test

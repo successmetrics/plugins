@@ -1,8 +1,8 @@
 ---
 name: sc-test
 description: "Test-first quality gate for a Service Cloud engagement. Asserts the things a service build fails in ways a permit build does not — a closed-reading status that does not close, two owners of assignment, a Case queue with nobody in it, an entitlement process nobody is accountable for, a Help Center whose contact form bypasses assignment — plus the shared basics (list views, related lists, quick actions, persona access) via sm-gates. Use when the user says 'run the tests', 'gate the deploy', 'check the basics', 'is the build green', 'full test suite', 'before pushing', or before ANY deploy, push, PR or sc-add-delta, product or engagement. Also answers 'what tests does this engagement need' and 'test plan for this build' for a SALESFORCE build specifically — persona and channel contexts, flow branch and fault paths, refusal paths, money invariants, portal run-as. Testing strategy for a non-Salesforce build is not this skill."
-playbook_version: "1.4.0"
-playbook_digest: "e360399654aca0d0"
+playbook_version: "1.5.0"
+playbook_digest: "b442d888affd87d2"
 ---
 <!-- served-playbook -->
 # sc-test

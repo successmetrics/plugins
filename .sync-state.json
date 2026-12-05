@@ -5,22 +5,22 @@
     {
       "name": "sm-delivery",
       "digest": "53169884c86285f2",
-      "source_commit": "43e6749"
+      "source_commit": "5e6a531"
     },
     {
       "name": "lpi-accelerator-factory",
-      "digest": "8e011432de183cee",
-      "source_commit": "bc3ea97"
+      "digest": "1d0185d628bd07f2",
+      "source_commit": "62f6153"
     },
     {
       "name": "grant-accelerator-factory",
-      "digest": "5d16232ca50c260a",
-      "source_commit": "c81e5a1"
+      "digest": "0960b2404781f5cb",
+      "source_commit": "6950703"
     },
     {
       "name": "fi-accelerator-factory",
-      "digest": "6908c84ce4125ebe",
-      "source_commit": "e0d25d0"
+      "digest": "8878ba060985aa83",
+      "source_commit": "9ee9aa3"
     },
     {
       "name": "salesforce-pubsec-delivery",
@@ -34,28 +34,28 @@
     },
     {
       "name": "xls-accelerator-factory",
-      "digest": "a1af4b6abf4a499f",
-      "source_commit": "4dbf191"
+      "digest": "f28e83bc3236ee85",
+      "source_commit": "f763fc0"
     },
     {
       "name": "sc-accelerator-factory",
-      "digest": "8705fdcfd98b96d5",
-      "source_commit": "b1e34ce"
+      "digest": "665a387a923c5f7d",
+      "source_commit": "955c1bf"
     },
     {
       "name": "311-accelerator-factory",
-      "digest": "409dd49aba45f309",
-      "source_commit": "6185a06"
+      "digest": "7963dcb8b6b3362c",
+      "source_commit": "b1ac0e0"
     },
     {
       "name": "agentforce-accelerator-factory",
-      "digest": "7f1863187e912e1a",
-      "source_commit": "aab7a98"
+      "digest": "e4f97ee5de8b8b2f",
+      "source_commit": "a63fff5"
     },
     {
       "name": "itsm-accelerator-factory",
-      "digest": "d7105a5bc2e07450",
-      "source_commit": "dcf87cc"
+      "digest": "5a4004c729df50eb",
+      "source_commit": "6577d4c"
     }
   ]
 }

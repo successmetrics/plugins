@@ -22,7 +22,7 @@
       "name": "lpi-accelerator-factory",
       "source": "./plugins/lpi-accelerator-factory",
       "description": "Factory skills for the Salesforce Public Sector LPI Accelerator: turn customer requirements into a tailored extension on one managed base product with editable unmanaged baseline workflows. Includes generate-implementation, incremental delta-add, an org API-name resolver, per-client module scoping, add-on license detection, a permit-type content library, and a test-first quality gate (lpi-test) asserting must-have basics and running Apex+Jest before deploy.",
-      "version": "0.7.3",
+      "version": "0.7.4",
       "author": {
         "name": "SuccessMetrics"
       },
@@ -40,7 +40,7 @@
       "name": "grant-accelerator-factory",
       "source": "./plugins/grant-accelerator-factory",
       "description": "Factory skills for the Salesforce Public Sector Grantmaking Accelerator: turn requirements into a tailored extension on one managed base. Includes generate-implementation (fit-and-finish, DocGen, portal, library-match), an org API-name resolver (catches missing Grantmaking/CDS), module scoping, license detection, grant-add-delta for additive changes, and grant-test \u2014 a contract-driven test-first quality gate.",
-      "version": "0.7.2",
+      "version": "0.7.3",
       "author": {
         "name": "SuccessMetrics"
       },
@@ -57,7 +57,7 @@
       "name": "fi-accelerator-factory",
       "source": "./plugins/fi-accelerator-factory",
       "description": "Factory skills for the Salesforce Public Sector Field Inspection Accelerator: turn a public-sector asset-inspection agency's requirements into a tailored extension on one managed base product.",
-      "version": "0.4.2",
+      "version": "0.4.3",
       "author": {
         "name": "SuccessMetrics"
       }
@@ -104,7 +104,7 @@
       "name": "xls-accelerator-factory",
       "source": "./plugins/xls-accelerator-factory",
       "description": "Factory skills for the Excel-to-Salesforce Accelerator: turn a spreadsheet application into a platform application without guessing. Reads the workbook to shape locally (values never leave the machine), classifies what each tab actually is, maps columns to fields with inferred types, decides where every calculation lands (formula field, roll-up, Business Rules Engine decision matrix or expression set, flow, Apex, or a report), names what should stay outside Salesforce, and returns each normalisation as a decision a human signs. Includes generate-implementation, workbook read, design mapping, per-client module scoping, add-on licence detection, incremental delta-add, and a test-first quality gate.",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "author": {
         "name": "SuccessMetrics"
       },
@@ -123,7 +123,7 @@
       "name": "sc-accelerator-factory",
       "source": "./plugins/sc-accelerator-factory",
       "description": "Factory skills for the Service Cloud Accelerator: turn a support organisation's requirements into a tailored, generic Service Cloud implementation \u2014 Case support processes, Entitlements and milestones, Omni-Channel routing, Lightning Knowledge and a self-service Help Center \u2014 without forking the product and without Public Sector Solutions. Assesses an existing org for routing and SLA collisions and retired surfaces, scopes the configuration footprint, detects the add-on licences a scope triggers, gates the build on a support process whose closed statuses close, and adds deltas incrementally. Not public-sector case management.",
-      "version": "0.2.4",
+      "version": "0.2.5",
       "author": {
         "name": "SuccessMetrics"
       },
@@ -142,7 +142,7 @@
       "name": "311-accelerator-factory",
       "source": "./plugins/311-accelerator-factory",
       "description": "Factory skills for the 311 Accelerator: turn a city's 311 / citizen service request requirements into a tailored implementation on Public Sector Solutions \u2014 residents' reports as Public Complaints, the work as Cases in department queues, a ready-made branded resident portal with Customer Community Login, crews on the Salesforce mobile app \u2014 without forking the sm311 package. Checks the org, scopes the footprint, detects the licences a scope triggers, clones request types from the library, generates and deploys the city layer and portal from one config file, gates the build, and adds deltas to a live city.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": {
         "name": "SuccessMetrics"
       },
@@ -161,7 +161,7 @@
       "name": "agentforce-accelerator-factory",
       "source": "./plugins/agentforce-accelerator-factory",
       "description": "Factory skills for Agentforce agents: draft a knowledge profile from a domain pack (what answers depend on, which source wins, what must be refused) and check source files before upload, choose the building block (no agent, a standard FAQ agent, a prompt template or a custom agent), check an org and its Knowledge, scope and license an agent engagement, design and ground an agent with a bake-off of Salesforce's documented method against alternatives on one test library, author it in Agent Script, publish and test it in Testing Center, keep an accuracy scorecard by layer with a release threshold, and run Agent Ops after every Salesforce release. Also: contact center call intelligence on Salesforce Voice (calls that log themselves with a wrap-up, sentiment and QA) case documentation and routing on Service Cloud; an after-hours and level-1 voice line for calls a NICE CXone or Webex contact center hands over; and member status from several systems through Data 360, with a fit check first. Builds on Salesforce's own agentforce-generate and agentforce-test skills.",
-      "version": "0.5.3",
+      "version": "0.5.4",
       "author": {
         "name": "SuccessMetrics"
       },
@@ -187,7 +187,7 @@
       "name": "itsm-accelerator-factory",
       "source": "./plugins/itsm-accelerator-factory",
       "description": "Factory skills for the IT service line: stand up an IT service desk on Salesforce's Agentforce IT Service for an IT department \u2014 a desk foundation that routes, closes and shows the employee's answers, incidents and service requests, a service catalog on an employee portal, and service targets \u2014 proven as the employee and the desk agent. Checks an org's readiness, scopes the footprint in two tiers, detects the licences a scope triggers, gates the build with the persona access check first, and adds changes incrementally. Not a customer contact centre and not 311.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "author": {
         "name": "SuccessMetrics"
       },
