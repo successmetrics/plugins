@@ -1,8 +1,8 @@
 ---
 name: af-test
 description: "Run an Agentforce agent's test library in Testing Center and record its accuracy scorecard — topic, action and outcome assertions per case, full and partial answers, results by kind, regressions against the previous run — and gate on it. Use when the user says 'test the agent', 'run the agent tests', 'score the agent', 'accuracy', 'did tuning help', 'is the agent green', or after any change to an agent."
-playbook_version: "1.8.0"
-playbook_digest: "431300b444d5defc"
+playbook_version: "1.9.0"
+playbook_digest: "235a66562687a90c"
 ---
 <!-- served-playbook -->
 # af-test
