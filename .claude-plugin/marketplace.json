@@ -39,8 +39,8 @@
     {
       "name": "grant-accelerator-factory",
       "source": "./plugins/grant-accelerator-factory",
-      "description": "Factory skills for the Salesforce Public Sector Grantmaking Accelerator: turn requirements into a tailored extension on one unmanaged code base the customer owns (no namespace, no managed package). Includes generate-implementation (fit-and-finish, DocGen, portal, library-match), an org API-name resolver (catches missing Grantmaking/CDS), module scoping, license detection (incl. the Group Membership licence conflict-of-interest screening needs), grant-add-delta for additive changes, and grant-test \u2014 a contract-driven test-first quality gate.",
-      "version": "0.8.0",
+      "description": "Factory skills for the Salesforce Public Sector Grantmaking Accelerator: turn requirements into a tailored extension on one unmanaged code base the customer owns (no namespace, no managed package). Includes generate-implementation (fit-and-finish, DocGen, portal, library-match), an org API-name resolver (catches missing Grantmaking/CDS), module scoping, license detection, conflict-of-interest screening with reviewer disclosures, both Grantmaking review models (Application Form / Track Applications and Individual Application), grant-add-delta for additive changes, and grant-test \u2014 a contract-driven test-first quality gate.",
+      "version": "0.9.0",
       "author": {
         "name": "SuccessMetrics"
       },

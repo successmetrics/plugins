@@ -33,7 +33,7 @@ Local tools (`sm-gates`, `sm-collect`, `sm-workbook`): [tools/](tools/).
 |---|---|---|
 | `sm-delivery` | 0.22.0 | SuccessMetrics delivery tooling. |
 | `lpi-accelerator-factory` | 0.7.4 | Factory skills for the Salesforce Public Sector LPI Accelerator: turn customer requirements into a tailored extension on one managed base product with editable unmanaged baseline workflows. |
-| `grant-accelerator-factory` | 0.8.0 | Factory skills for the Salesforce Public Sector Grantmaking Accelerator: turn requirements into a tailored extension on one unmanaged code base the customer owns (no namespace, no managed package). |
+| `grant-accelerator-factory` | 0.9.0 | Factory skills for the Salesforce Public Sector Grantmaking Accelerator: turn requirements into a tailored extension on one unmanaged code base the customer owns (no namespace, no managed package). |
 | `fi-accelerator-factory` | 0.4.3 | Factory skills for the Salesforce Public Sector Field Inspection Accelerator: turn a public-sector asset-inspection agency's requirements into a tailored extension on one managed base product. |
 | `salesforce-pubsec-delivery` | 0.3.2 | Requirements-to-deployment delivery pipeline for Salesforce Public Sector Solutions. |
 | `sf-dev-environment` | 0.2.1 | Configure and drive Salesforce, GitHub, and JIRA credentials for agentic dev loops - deploy, fix errors, commit, and update tickets automatically. |
