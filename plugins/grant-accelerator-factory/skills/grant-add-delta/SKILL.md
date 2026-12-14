@@ -6,8 +6,8 @@ trigger_precedence:
   # OFFER this phrase -- only fi and grant do -- so declaring it there
   # would be stale on arrival. It goes to a claimant instead.
   - ship this change without regenerating
-playbook_version: "1.2.0"
-playbook_digest: "0d880a0e1c15320c"
+playbook_version: "1.3.0"
+playbook_digest: "e8699cfbc3eff5e2"
 ---
 <!-- served-playbook -->
 # grant-add-delta
