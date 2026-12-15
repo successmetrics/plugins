@@ -7,7 +7,7 @@ Usage:
   python3 make_subset.py [--modules modules.yaml] [--out subset-package.xml]
   python3 make_subset.py --enable core,permitting,inspections,portal
 """
-import argparse, sys
+import argparse, os, sys
 try:
     import yaml
 except ImportError:
@@ -15,32 +15,39 @@ except ImportError:
 
 API="62.0"
 
-# yaml key on a module  ->  metadata type in package.xml
+# yaml key on a module  ->  metadata type in package.xml. Kept in step with sm-agent-core's
+# MEMBER_TYPES (tools/module_scope.py): a key missing here silently drops that metadata from the
+# subset (2026-12-14: standard_objects, app_pages_tabs and form_definitions were dropped).
 KEYS=[
-    ("objects","CustomObject"),
+    ("objects","CustomObject"), ("standard_objects","CustomObject"), ("custom_objects","CustomObject"),
+    ("custom_settings","CustomObject"), ("cmdt","CustomObject"), ("custom_metadata","CustomObject"),
+    ("fields","CustomField"),      # a list of Object.Field, or a dict {Object: [Field, ...]}
     ("record_types","RecordType"),
-    ("tabs","CustomTab"),
+    ("tabs","CustomTab"), ("app_pages_tabs","CustomTab"),
     ("permission_sets","PermissionSet"),
-    ("apps","CustomApplication"),
+    ("apps","CustomApplication"), ("applications","CustomApplication"),
     ("custom_permissions","CustomPermission"),
     ("quick_actions","QuickAction"),
     ("list_views","ListView"),
     ("flexipages","FlexiPage"),
-    ("components","LightningComponentBundle"),
-    ("apex","ApexClass"),
+    ("components","LightningComponentBundle"), ("lwc","LightningComponentBundle"),
+    ("apex","ApexClass"), ("triggers","ApexTrigger"), ("pages","ApexPage"),
     ("message_channels","LightningMessageChannel"),
     ("named_credentials","NamedCredential"),
     ("custom_metadata_records","CustomMetadata"),
+    ("form_definitions","CustomMetadata"),   # written Type.Record, e.g. LPI_Form_Definition.BuildingPermit
+    ("flows","Flow"), ("flows_pack","Flow"),
+    ("validation_rules","ValidationRule"),
+    ("notification_types","CustomNotificationType"),
+    ("labels","CustomLabel"), ("layouts","Layout"),
+    ("queues","Queue"), ("sharing_sets","SharingSet"), ("participant_roles","ParticipantRole"),
     ("briefcases","BriefcaseDefinition"),
     ("report_types","ReportType"),
     ("reports","Report"),          # include the folder itself as a member (e.g. LPI_Reports)
     ("dashboards","Dashboard"),    # include the folder itself as a member (e.g. LPI_Dashboards)
 ]
 # order types are written to package.xml
-ORDER=["CustomObject","CustomField","RecordType","CustomTab","CustomApplication",
-       "QuickAction","ListView","FlexiPage","CustomPermission","PermissionSet",
-       "LightningComponentBundle","ApexClass","LightningMessageChannel","NamedCredential","CustomMetadata",
-       "BriefcaseDefinition","ReportType","Report","Dashboard"]
+ORDER=sorted({t for _,t in KEYS})
 
 def resolve(enabled, mods):
     seen=set()
@@ -54,18 +61,41 @@ def resolve(enabled, mods):
         if v.get("always"): add(m)
     return seen
 
-def collect(enabled, mods):
+# Keys whose members exist only if THIS project holds their source. LPI lists the standard objects a
+# module USES (most have no source here) and custom metadata records that ship from pss-platform;
+# naming those in package.xml fails the deploy ("named in package.xml, but was not found"). They are
+# reported as "not in this project", never silently dropped.
+SOURCE_CHECKED={
+    "standard_objects": lambda root,m: os.path.isdir(os.path.join(root,"objects",m)),
+    "custom_metadata_records": lambda root,m: os.path.isfile(os.path.join(root,"customMetadata",m+".md-meta.xml")),
+    "form_definitions": lambda root,m: os.path.isfile(os.path.join(root,"customMetadata",m+".md-meta.xml")),
+}
+
+def collect(enabled, mods, source=None):
     buckets={t:set() for _,t in KEYS}
-    buckets["CustomField"]=set()
     manual=[]
+    skipped=[]
     for m in sorted(enabled):
-        d=mods[m]
+        d=mods[m] or {}
         for key,typ in KEYS:
-            for member in d.get(key,[]) or []:
-                buckets[typ].add(member)
-        if d.get("manual_steps"):
-            manual.append((m, d.get("experience_site")))
-    return buckets, manual
+            value=d.get(key)
+            if not value: continue
+            items=([f"{o}.{f}" for o,fs in value.items() for f in (fs or [])]
+                   if isinstance(value,dict) else [str(v) for v in value])
+            if source and key in SOURCE_CHECKED:
+                here=[i for i in items if SOURCE_CHECKED[key](source,i)]
+                skipped.extend((m,typ,i) for i in items if i not in here)
+                items=here
+            buckets[typ].update(items)
+        steps=d.get("manual_steps")
+        if steps is True:   # flag form: the step is the Experience site
+            site=d.get("experience_site")
+            manual.append((m, f"Experience site '{site}' is not a clean CLI deploy — see 04_Experience_Cloud_and_Deployment_Runbook.md"
+                           if site else "has Setup steps — see 04_Experience_Cloud_and_Deployment_Runbook.md"))
+        elif steps:
+            for step in (steps if isinstance(steps,list) else [steps]):
+                manual.append((m, " ".join(str(step).split())))
+    return buckets, manual, skipped
 
 def package_xml(buckets):
     out=['<?xml version="1.0" encoding="UTF-8"?>',
@@ -86,6 +116,7 @@ def main():
     ap.add_argument("--modules",default="modules.yaml")
     ap.add_argument("--enable",default=None,help="comma list to override modules.yaml 'enabled'")
     ap.add_argument("--out",default="subset-package.xml")
+    ap.add_argument("--source",default=None,help="package source root (default: ../sfdx/force-app/main/default next to modules.yaml)")
     a=ap.parse_args()
     doc=yaml.safe_load(open(a.modules))
     mods=doc["modules"]
@@ -94,7 +125,11 @@ def main():
     for m in enabled:
         if m not in mods: sys.exit(f"unknown module '{m}'")
     full=resolve(enabled, mods)
-    buckets, manual=collect(full, mods)
+    source=a.source or os.path.join(os.path.dirname(os.path.abspath(a.modules)),"..","sfdx","force-app","main","default")
+    if not os.path.isdir(source):
+        print(f"note: no source at {source} — standard objects and metadata records are rendered unchecked")
+        source=None
+    buckets, manual, skipped=collect(full, mods, source)
     open(a.out,"w").write(package_xml(buckets))
     print("enabled (with deps):", ", ".join(sorted(full)))
     print("package types:")
@@ -102,8 +137,12 @@ def main():
         v=buckets.get(k,set())
         if v: print(f"  {k}: {len(v)} -> {', '.join(sorted(v))}")
     if manual:
-        print("\nMANUAL STEPS REQUIRED (see 04_Experience_Cloud_and_Deployment_Runbook.md):")
-        for m,site in manual: print(f"  - module '{m}': Experience site '{site}' is not a clean CLI deploy")
+        print("\nMANUAL STEPS (no manifest can do these):")
+        for m,step in manual: print(f"  - {m}: {step}")
+    if skipped:
+        print("\nNOT IN THIS PROJECT (left out of package.xml; deploy them from where they live, e.g. pss-platform,")
+        print("or they are standard objects this module uses without adding fields):")
+        for m,typ,i in skipped: print(f"  - {m}: {typ} {i}")
     print("\nwrote",a.out)
 
 if __name__=="__main__":

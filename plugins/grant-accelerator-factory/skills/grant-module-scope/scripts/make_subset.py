@@ -28,32 +28,51 @@ def resolve(enabled, mods):
         if v.get("always"): add(m)
     return seen
 
+# Manifest key -> package.xml type. Kept in step with sm-agent-core's MEMBER_TYPES (tools/module_scope.py):
+# a key missing here silently drops that metadata from the subset (it once dropped fields, LWCs, flows,
+# flexipages; 2026-12-14 also triggers, pages and metadata types). `optional_layer` is never rendered —
+# it deploys only where the org has the feature (deploy.sh decides).
+TYPES = {
+    "objects": "CustomObject", "standard_objects": "CustomObject", "custom_objects": "CustomObject",
+    "custom_settings": "CustomObject", "cmdt": "CustomObject", "custom_metadata": "CustomObject",
+    "fields": "CustomField", "record_types": "RecordType", "tabs": "CustomTab", "app_pages_tabs": "CustomTab",
+    "apps": "CustomApplication", "applications": "CustomApplication", "quick_actions": "QuickAction",
+    "list_views": "ListView", "flexipages": "FlexiPage", "custom_permissions": "CustomPermission",
+    "permission_sets": "PermissionSet", "components": "LightningComponentBundle", "lwc": "LightningComponentBundle",
+    "apex": "ApexClass", "triggers": "ApexTrigger", "pages": "ApexPage",
+    "message_channels": "LightningMessageChannel", "named_credentials": "NamedCredential",
+    "custom_metadata_records": "CustomMetadata", "form_definitions": "CustomMetadata",
+    "flows": "Flow", "flows_pack": "Flow", "validation_rules": "ValidationRule",
+    "notification_types": "CustomNotificationType", "labels": "CustomLabel", "layouts": "Layout",
+    "report_types": "ReportType", "reports": "Report", "queues": "Queue", "sharing_sets": "SharingSet",
+    "participant_roles": "ParticipantRole", "briefcases": "BriefcaseDefinition",
+}
+
 def collect(enabled, mods):
-    buckets={"CustomObject":set(),"CustomField":set(),"RecordType":set(),"CustomTab":set(),
-             "PermissionSet":set(),"CustomApplication":set(),"CustomPermission":set(),
-             "LightningComponentBundle":set(),"ApexClass":set(),"LightningMessageChannel":set()}
-    manual=[]
+    buckets = {}
+    manual = []
     for m in sorted(enabled):
-        d=mods[m]
-        for o in d.get("objects",[]): buckets["CustomObject"].add(o)
-        for rt in d.get("record_types",[]): buckets["RecordType"].add(rt)
-        for t in d.get("tabs",[]): buckets["CustomTab"].add(t)
-        for ps in d.get("permission_sets",[]): buckets["PermissionSet"].add(ps)
-        for a in d.get("apps",[]): buckets["CustomApplication"].add(a)
-        for cp in d.get("custom_permissions",[]): buckets["CustomPermission"].add(cp)
-        for c in d.get("components",[]): buckets["LightningComponentBundle"].add(c)
-        for c in d.get("apex",[]): buckets["ApexClass"].add(c)
-        for mc in d.get("message_channels",[]): buckets["LightningMessageChannel"].add(mc)
-        if d.get("manual_steps"):
-            manual.append((m, d.get("experience_site")))
+        d = mods[m] or {}
+        for key, mtype in TYPES.items():
+            value = d.get(key)
+            if not value:
+                continue
+            items = ([f"{o}.{f}" for o, fs in value.items() for f in (fs or [])]
+                     if isinstance(value, dict) else [str(v) for v in value])
+            buckets.setdefault(mtype, set()).update(items)
+        steps = d.get("manual_steps")
+        if steps:
+            for step in (steps if isinstance(steps, list) else [steps]):
+                manual.append((m, " ".join(str(step).split())))
+        if isinstance(d.get("optional_layer"), dict):
+            layer = d["optional_layer"]
+            manual.append((m, f"optional layer {layer.get('path', '')}: " + " ".join(str(layer.get("condition", "")).split())))
     return buckets, manual
 
 def package_xml(buckets):
     out=['<?xml version="1.0" encoding="UTF-8"?>',
          '<Package xmlns="http://soap.sforce.com/2006/04/metadata">']
-    for name in ["CustomObject","CustomField","RecordType","CustomTab","CustomApplication",
-                 "CustomPermission","PermissionSet","LightningComponentBundle","ApexClass",
-                 "LightningMessageChannel"]:
+    for name in sorted(buckets):
         members=sorted(buckets[name])
         if not members: continue
         out.append("    <types>")
@@ -84,10 +103,9 @@ def main():
     for k,v in buckets.items():
         if v: print(f"  {k}: {len(v)} -> {', '.join(sorted(v))}")
     if manual:
-        print("\nMANUAL STEPS REQUIRED (see docs/03_Org_Setup_Runbook.md and docs/06_Experience_Cloud_Grantee_Portal_Runbook.md):")
-        for m,site in manual:
-            note=f"Experience site '{site}' is not a clean CLI deploy" if site else "has Setup-toggle/manual steps (see modules.yaml manual_steps)"
-            print(f"  - module '{m}': {note}")
+        print("\nMANUAL STEPS (no manifest can do these):")
+        for m, step in manual:
+            print(f"  - {m}: {step}")
     print("\nwrote",a.out)
 
 if __name__=="__main__":

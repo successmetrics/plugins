@@ -22,7 +22,7 @@
       "name": "lpi-accelerator-factory",
       "source": "./plugins/lpi-accelerator-factory",
       "description": "Factory skills for the Salesforce Public Sector LPI Accelerator: turn customer requirements into a tailored extension on one managed base product with editable unmanaged baseline workflows. Includes generate-implementation, incremental delta-add, an org API-name resolver, per-client module scoping, add-on license detection, a permit-type content library, and a test-first quality gate (lpi-test) asserting must-have basics and running Apex+Jest before deploy.",
-      "version": "0.7.4",
+      "version": "0.7.5",
       "author": {
         "name": "SuccessMetrics"
       },
@@ -40,7 +40,7 @@
       "name": "grant-accelerator-factory",
       "source": "./plugins/grant-accelerator-factory",
       "description": "Factory skills for the Salesforce Public Sector Grantmaking Accelerator: turn requirements into a tailored extension on one unmanaged code base the customer owns (no namespace, no managed package). Includes generate-implementation (fit-and-finish, DocGen, portal, library-match), an org API-name resolver (catches missing Grantmaking/CDS), module scoping, license detection, conflict-of-interest screening with reviewer disclosures, both Grantmaking review models (Application Form / Track Applications and Individual Application) with rubric section scoring and a staff conflict grid, post-award policies (claim caps incl. federal rebudgeting tolerance, award budget carry-forward, amendments), reminders and decision/reviewer summary PDFs, grant-add-delta for additive changes, and grant-test \u2014 a contract-driven test-first quality gate.",
-      "version": "0.10.0",
+      "version": "0.10.1",
       "author": {
         "name": "SuccessMetrics"
       },
