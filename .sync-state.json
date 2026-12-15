@@ -5,7 +5,7 @@
     {
       "name": "sm-delivery",
       "digest": "53169884c86285f2",
-      "source_commit": "6f38dc3"
+      "source_commit": "da88a7c"
     },
     {
       "name": "lpi-accelerator-factory",
@@ -14,8 +14,8 @@
     },
     {
       "name": "grant-accelerator-factory",
-      "digest": "15dfe3969360eb2b",
-      "source_commit": "215d746"
+      "digest": "20bf890baf3ab859",
+      "source_commit": "1fa7449"
     },
     {
       "name": "fi-accelerator-factory",

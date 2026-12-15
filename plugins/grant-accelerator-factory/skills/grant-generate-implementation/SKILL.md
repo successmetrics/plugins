@@ -1,8 +1,8 @@
 ---
 name: grant-generate-implementation
 description: "Turn a customer's requirements into a tailored Salesforce Public Sector Solutions Grantmaking implementation on top of the Grant Accelerator product, without forking the product. Use when the user shares requirements files (RFP, NOFO, discovery notes, transcript, screenshots) and says 'generate an implementation', 'new engagement', 'build an agency's grant program', 'onboard a client', or drops files into an engagement inbox. Orchestrates requirements normalization, use cases, PSS Grantmaking design, org API-name resolution, module scoping, delta scaffolding, CDS role design, fit-and-finish, and client documents."
-playbook_version: "1.4.0"
-playbook_digest: "a6d1af5411f7d514"
+playbook_version: "1.5.0"
+playbook_digest: "148f52585456e5f2"
 ---
 <!-- served-playbook -->
 # grant-generate-implementation
