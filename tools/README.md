@@ -5,7 +5,7 @@ auth and your workbook — things that must never transit our service. They are
 runners: the rules, thresholds and manifests they apply are fetched at run time
 from `sm-agent-core` with your engagement key and are not in these packages.
 
-Current release: **`tools-0.29.4-0.3.4-0.1.0`** — sm-gates 0.29.4, sm-collector 0.3.4, sm-workbook 0.1.0.
+Current release: **`tools-0.30.0-0.3.4-0.1.0`** — sm-gates 0.30.0, sm-collector 0.3.4, sm-workbook 0.1.0.
 
 ## Install
 
@@ -16,9 +16,9 @@ pip install -r https://raw.githubusercontent.com/successmetrics/plugins/main/too
 or one package at a time (order matters — `sm-gates` supplies the rules client):
 
 ```bash
-pip install "sm-gates @ https://github.com/successmetrics/plugins/releases/download/tools-0.29.4-0.3.4-0.1.0/sm_gates-0.29.4-py3-none-any.whl"
-pip install "sm-collector @ https://github.com/successmetrics/plugins/releases/download/tools-0.29.4-0.3.4-0.1.0/sm_collector-0.3.4-py3-none-any.whl"
-pip install "sm-workbook @ https://github.com/successmetrics/plugins/releases/download/tools-0.29.4-0.3.4-0.1.0/sm_workbook-0.1.0-py3-none-any.whl"
+pip install "sm-gates @ https://github.com/successmetrics/plugins/releases/download/tools-0.30.0-0.3.4-0.1.0/sm_gates-0.30.0-py3-none-any.whl"
+pip install "sm-collector @ https://github.com/successmetrics/plugins/releases/download/tools-0.30.0-0.3.4-0.1.0/sm_collector-0.3.4-py3-none-any.whl"
+pip install "sm-workbook @ https://github.com/successmetrics/plugins/releases/download/tools-0.30.0-0.3.4-0.1.0/sm_workbook-0.1.0-py3-none-any.whl"
 ```
 
 Python 3.10 or newer. No account, no token, no clone.
@@ -45,7 +45,7 @@ sm-workbook --file <book.xlsx>   # workbook shape for the Excel migration line (
 
 | wheel | sha256 |
 |---|---|
-| `sm_gates-0.29.4-py3-none-any.whl` | `85e5f0b722a51d09e9085f7288825525805034f18cdf3c94c44db08e5217ee2f` |
+| `sm_gates-0.30.0-py3-none-any.whl` | `13b489e13c6114834d9c36db12edd5a7f640f0064ced4a2428b7d59e65fd5a32` |
 | `sm_collector-0.3.4-py3-none-any.whl` | `fa7ecec77fe85746c3683066d6f18f39aed7a95825ed492da2a5498ecc5aaa00` |
 | `sm_workbook-0.1.0-py3-none-any.whl` | `37c316f5167e236290883b70b06dc481904723a076bfcfd1813fb3f9162397d6` |
 
